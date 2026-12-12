@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070a1f">
+  <title>هدية 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Reem+Kufi:wght@500;600&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="0">
+  <!-- خلفيات الصفحات -->
+  <div class="backdrops" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main id="stage">
+    <!-- 1: البداية -->
+    <section class="page is-active">
+      <div class="content center">
+        <div class="moon rise" aria-hidden="true"></div>
+        <h1 class="year rise" dir="ltr">2027</h1>
+        <p class="headline rise" data-text="openingTitle"></p>
+        <button class="btn primary rise" id="start" data-text="startButton"></button>
+      </div>
+    </section>
+
+    <!-- 2: رسالة صغيرة -->
+    <section class="page">
+      <div class="content center" id="messageBox">
+        <h2 class="title rise" data-text="messageTitle"></h2>
+        <div class="typer rise">
+          <p class="ghost" aria-hidden="true" data-text="message"></p>
+          <p id="typed"></p>
+        </div>
+        <p class="hint rise" data-text="messageHint"></p>
+      </div>
+    </section>
+
+    <!-- 3: الصحوبية -->
+    <section class="page">
+      <div class="content center friends">
+        <h2 class="title rise" data-text="friendTitle"></h2>
+        <div id="orbit" class="rise"></div>
+        <p class="hint rise" id="wordNote" aria-live="polite" data-text="friendHint"></p>
+        <p class="quote rise" data-text="friendQuote"></p>
+      </div>
+    </section>
+
+    <!-- 4: أمنيات -->
+    <section class="page">
+      <div class="content center wishes">
+        <h2 class="title rise" data-text="wishesTitle"></h2>
+        <p class="hint rise" data-text="wishesHint"></p>
+        <div id="cards"></div>
+      </div>
+    </section>
+
+    <!-- 5: الجواب -->
+    <section class="page">
+      <div class="content center letter-scene">
+        <h2 class="title rise" data-text="letterTitle"></h2>
+        <button id="envelope" class="envelope rise" aria-label="افتحي الظرف">
+          <span class="env-back"></span>
+          <span class="env-paper"></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">27</span>
+        </button>
+        <p class="hint rise" id="envHint" data-text="letterHint"></p>
+        <article id="letter" hidden>
+          <h3 data-text="letterGreeting"></h3>
+          <p data-text="letterBody"></p>
+          <p class="sign" data-text="letterSign"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6: سنة سعيدة -->
+    <section class="page">
+      <div class="content center finale">
+        <div id="digitsSpot" class="rise" aria-hidden="true"><span dir="ltr">2027</span></div>
+        <h2 class="happy rise" dir="ltr" data-text="finaleTitle"></h2>
+        <p class="quote rise" data-text="finaleText"></p>
+        <button class="btn rise" id="replay" data-text="replayButton"></button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav" aria-label="التنقل">
+    <button class="btn nav-btn" id="back">→ رجوع</button>
+    <div id="dots"></div>
+    <button class="btn nav-btn" id="next">التالي ←</button>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

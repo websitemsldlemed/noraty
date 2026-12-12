@@ -1,0 +1,131 @@
+:root{
+  --night:#070a1f; --ink:#f1eefb; --silver:#c9cde3; --pink:#f0b8d2;
+  --gold:#e6c98f; --purple:#7d63c9; --line:rgba(201,205,227,.22);
+  --fit:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--night)}
+body{color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+
+/* ---------- الخلفيات ---------- */
+.backdrops,.backdrops i,#sky{position:fixed;inset:0}
+#sky{width:100%;height:100%;pointer-events:none}
+.backdrops i{opacity:0;transition:opacity 1.4s ease}
+.backdrops i:nth-child(1){background:radial-gradient(120% 80% at 50% 110%,#2b2566 0%,#10143a 42%,#050718 100%)}
+.backdrops i:nth-child(2){background:radial-gradient(90% 60% at 20% 15%,#4a2f6e 0%,transparent 70%),radial-gradient(90% 70% at 85% 90%,#6b3d63 0%,transparent 65%),#12102e}
+.backdrops i:nth-child(3){background:radial-gradient(70% 55% at 50% 45%,#1e3a72 0%,#0b1238 55%,#05071a 100%)}
+.backdrops i:nth-child(4){background:linear-gradient(165deg,#0c1033 0%,#2a1c52 55%,#4a2a55 100%)}
+.backdrops i:nth-child(5){background:radial-gradient(60% 45% at 50% 58%,#5a3f4f 0%,#241a3d 48%,#090a1e 100%)}
+.backdrops i:nth-child(6){background:linear-gradient(to top,#2a1d55 0%,#0c0f34 45%,#03040f 100%)}
+body[data-page="0"] .backdrops i:nth-child(1),
+body[data-page="1"] .backdrops i:nth-child(2),
+body[data-page="2"] .backdrops i:nth-child(3),
+body[data-page="3"] .backdrops i:nth-child(4),
+body[data-page="4"] .backdrops i:nth-child(5),
+body[data-page="5"] .backdrops i:nth-child(6){opacity:1}
+
+/* ---------- الصفحات ---------- */
+#stage{position:fixed;inset:0}
+.page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));
+  visibility:hidden;overflow:hidden}
+.page.is-active{visibility:visible}
+.content{width:min(100%,900px);font-size:calc(16px * var(--fit))}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.2em}
+
+.title{font-family:'Reem Kufi',Tahoma,sans-serif;font-weight:500;font-size:1.9em;color:var(--gold)}
+.hint{color:var(--silver);opacity:.8;font-size:.92em;font-weight:300;min-height:1.6em}
+.quote{font-size:1.3em;line-height:1.95;max-width:30em;font-weight:300;text-wrap:balance}
+
+/* ---------- الأزرار ---------- */
+.btn{font:500 16px Tajawal,Tahoma,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);
+  border:1px solid var(--line);border-radius:99px;padding:11px 24px;cursor:pointer;
+  transition:background .3s,border-color .3s,box-shadow .3s}
+.btn:hover{background:rgba(255,255,255,.13);border-color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.primary{font-size:1.1em;padding:.85em 2.4em;border-color:var(--gold);
+  background:linear-gradient(120deg,rgba(125,99,201,.55),rgba(240,184,210,.28));box-shadow:0 0 34px rgba(230,201,143,.25)}
+
+#nav{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;
+  align-items:center;justify-content:center;gap:14px;z-index:5;transition:opacity .6s}
+body[data-page="0"] #nav{opacity:0;visibility:hidden}
+.nav-btn{font-size:14px;padding:9px 16px;min-width:92px}
+body[data-page="5"] #next{visibility:hidden}
+#dots{display:flex;gap:2px}
+#dots button{width:18px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#dots button::after{content:"";width:6px;height:6px;border-radius:9px;background:var(--silver);opacity:.35;transition:.4s}
+#dots button[aria-current="step"]::after{height:16px;background:var(--gold);opacity:1}
+
+/* ---------- صفحة 1 ---------- */
+.moon{width:4.2em;height:4.2em;border-radius:50%;box-shadow:-1em .8em 0 0 #f3e6c4;
+  transform:translate(.5em,-.4em);filter:drop-shadow(0 0 18px rgba(243,230,196,.55))}
+.year{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1;letter-spacing:.06em;
+  font-size:min(9em,28vw);
+  background:linear-gradient(180deg,#fff 10%,#c9cde3 45%,#e6c98f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(201,205,227,.35))}
+.headline{font-family:'Reem Kufi',Tahoma,sans-serif;font-size:1.65em;line-height:1.7;text-wrap:balance}
+
+/* ---------- صفحة 2 ---------- */
+.typer{display:grid;width:min(100%,34em)}
+.typer p{grid-area:1/1;font-size:1.22em;line-height:2.15;white-space:pre-line;font-weight:300}
+.ghost{visibility:hidden}
+#messageBox{cursor:pointer}
+
+/* ---------- صفحة 3 ---------- */
+.friends{gap:.8em}
+#orbit{position:relative;width:min(100%,560px);height:min(19em,40vh);touch-action:none;cursor:grab}
+#orbit:active{cursor:grabbing}
+.word{position:absolute;left:50%;top:50%;font:600 1.45em 'Reem Kufi',Tahoma,sans-serif;color:var(--ink);
+  background:none;border:0;padding:.3em .6em;white-space:nowrap;cursor:pointer;
+  text-shadow:0 0 12px var(--glow),0 0 30px var(--glow)}
+
+/* ---------- صفحة 4 ---------- */
+.wishes{gap:.7em}
+#cards{display:flex;flex-wrap:wrap;justify-content:center;gap:.8em;width:100%;margin-top:.4em;perspective:1200px}
+.card{width:15.5em;height:10.5em;background:none;border:0;cursor:pointer;color:inherit;font:inherit}
+.card-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card.open .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1em;
+  border-radius:18px;border:1px solid var(--line);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.front{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(125,99,201,.2));
+  font:500 2.6em 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.back{transform:rotateY(180deg);border-color:var(--gold);line-height:1.8;font-size:1.05em;
+  background:linear-gradient(150deg,#3a2c6b,#5b3560);box-shadow:0 0 28px rgba(240,184,210,.25)}
+@media (max-width:600px){
+  .card{width:100%;height:4.5em}
+  .front{font-size:1.9em}
+  .back{font-size:.98em;padding:.5em .8em;line-height:1.6}
+}
+
+/* ---------- صفحة 5 ---------- */
+.envelope{position:relative;width:min(19em,82vw);aspect-ratio:8/5;margin-top:3em;background:none;border:0;
+  cursor:pointer;perspective:900px;filter:drop-shadow(0 0 30px rgba(230,201,143,.45))}
+.envelope span{position:absolute;display:block}
+.env-back{inset:0;background:#8d77b5;border-radius:10px;z-index:1}
+.env-paper{inset:8% 6%;background:repeating-linear-gradient(#fbf5ea 0 17px,#e8ddcc 17px 18px);border-radius:6px;z-index:2}
+.env-front{inset:0;z-index:3;border-radius:10px;background:linear-gradient(#cdbbe8,#a993cf);
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env-flap{left:0;right:0;top:0;height:62%;z-index:4;transform-origin:top;
+  background:linear-gradient(#e3d5f3,#bca6dc);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env-seal{left:50%;top:60%;width:2.6em;height:2.6em;margin:-1.3em;z-index:5;border-radius:50%;
+  display:grid!important;place-items:center;color:#4b3413;font:600 1em 'Cormorant Garamond',Georgia,serif;
+  background:radial-gradient(circle at 35% 30%,#fbe8b8,#c79f55)}
+#letter{width:min(100%,33em);background:linear-gradient(#fdf8ef,#f3e9da);color:#2d2545;
+  border-radius:16px;padding:1.5em 1.4em;text-align:right;
+  box-shadow:0 0 60px rgba(230,201,143,.35),inset 0 0 0 6px #fdf8ef,inset 0 0 0 7px #d8bd85}
+#letter h3{font:700 1.5em 'Aref Ruqaa',Tahoma,serif;margin-bottom:.4em}
+#letter p{font:400 1.14em/2 'Aref Ruqaa',Tahoma,serif;white-space:pre-line}
+#letter .sign{text-align:left;margin-top:.6em;color:#6a4f86}
+.letter-scene.opened .title{display:none}
+
+/* ---------- صفحة 6 ---------- */
+#digitsSpot{width:100%;height:min(11em,28vh);display:flex;align-items:center;justify-content:center}
+#digitsSpot span{font:600 min(8em,28vw) 'Cormorant Garamond',Georgia,serif;color:var(--gold);text-shadow:0 0 30px var(--gold)}
+body.webgl #digitsSpot span{visibility:hidden}
+.happy{font:600 min(2.7em,7.4vw) 'Cormorant Garamond',Georgia,serif;text-shadow:0 0 24px rgba(240,184,210,.6)}
+.finale .quote{text-shadow:0 2px 12px #03040f}
+
+@media (prefers-reduced-motion:reduce){ *{transition-duration:.01s!important} }
